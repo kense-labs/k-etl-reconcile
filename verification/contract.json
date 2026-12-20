@@ -1,0 +1,8 @@
+{
+  "scope": "源目标对账核验器，校验行数完全一致且数值总和漂移在容差 tolerance 之内，超差或行数不符报告明确偏差。",
+  "domain": "源目标行数差异 0..1、数值总和差 0..4 与容差 -1..2 共 32 组对账核验。",
+  "mutant": [
+    "    if drift > tolerance {",
+    "    if drift >= tolerance {"
+  ]
+}
