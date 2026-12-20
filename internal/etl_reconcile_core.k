@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_reconcile_core;
 
 import std;
 

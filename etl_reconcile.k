@@ -1,7 +1,7 @@
 namespace etl_reconcile;
 
 import std;
-import .internal.core;
+import .internal.etl_reconcile_core;
 
 struct ReconcileResult {
     ok:        bool = false,
@@ -21,8 +21,8 @@ fn compare_totals(src_rows: i64, dst_rows: i64, src_sum: i64, dst_sum: i64, tole
     if src_rows < 0 || dst_rows < 0 || tolerance < 0 {
         return ReconcileResult { ok: false, rc: 1, row_diff: 0, sum_drift: 0 };
     }
-    let rdiff = core::abs_diff(src_rows, dst_rows);
-    let drift = core::abs_diff(src_sum, dst_sum);
+    let rdiff = etl_reconcile_core::abs_diff(src_rows, dst_rows);
+    let drift = etl_reconcile_core::abs_diff(src_sum, dst_sum);
     if rdiff != 0 {
         return ReconcileResult { ok: false, rc: 2, row_diff: rdiff, sum_drift: drift };
     }
