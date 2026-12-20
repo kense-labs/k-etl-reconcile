@@ -1,6 +1,6 @@
 # k-etl-reconcile
 
-K0759 · 源目标对账 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0759 · 源目标对账 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 源目标对账核验器，校验行数完全一致且数值总和漂移在容差 tolerance 之内，超差或行数不符报告明确偏差。
 
@@ -11,7 +11,7 @@ K0759 · 源目标对账 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_reconcile;`：
 
 ```sh
-k add kense-labs/k-etl-reconcile --version "^0.1.0"
+k add kense-labs/k-etl-reconcile --version "^0.1.1"
 k lock
 k audit
 ```
