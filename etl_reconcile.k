@@ -10,14 +10,14 @@ struct ReconcileResult {
     sum_drift: i64  = 0,
 }
 
-fn reconcile_diagnostic(rc: i64) -> const u8[:] {
+inline fn reconcile_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid negative row count or tolerance"; }
     if rc == 2 { return "source and target row counts differ"; }
     return "total sum drift exceeds tolerance";
 }
 
-fn compare_totals(src_rows: i64, dst_rows: i64, src_sum: i64, dst_sum: i64, tolerance: i64) -> ReconcileResult {
+inline fn compare_totals(src_rows: i64, dst_rows: i64, src_sum: i64, dst_sum: i64, tolerance: i64) -> ReconcileResult {
     if src_rows < 0 || dst_rows < 0 || tolerance < 0 {
         return ReconcileResult { ok: false, rc: 1, row_diff: 0, sum_drift: 0 };
     }
